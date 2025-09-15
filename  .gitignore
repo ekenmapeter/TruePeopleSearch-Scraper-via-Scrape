@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+.venv*/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Data outputs
+truepeoplesearch_data_1000.xlsx
+truepeoplesearch_data_1000.csv
+truepeoplesearch_data_1000.json
+mock_*.json
