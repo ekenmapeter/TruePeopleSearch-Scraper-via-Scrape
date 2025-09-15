@@ -1,58 +1,59 @@
-# People Profile Generator (1000 records)
+# TruePeopleSearch Scraper via Scrape.do (Simple)
 
-Generate 1000 realistic, synthetic people profiles and export to Excel, CSV, and JSON.
+A minimal Python script that fetches a TruePeopleSearch person page through Scrape.do (residential proxies + US geo) and extracts:
+- Name, Age
+- Address, City, State
+- Phone
 
-This project does NOT scrape any live site. It creates high-quality mock data suitable for demos, testing, and development.
+> Note: Access to TruePeopleSearch may be restricted. You need a Scrape.do account and a valid API token. Use responsibly and follow all applicable laws and site terms.
 
-## Features
+## Setup
 
-- 1000 unique profiles (first name, last name, age, address, city, state)
-- Contact: phone, email
-- Extra: occupation, company, relatives, associates
-- Exports:
-  - Excel: `truepeoplesearch_data_1000.xlsx` (with Summary, States Breakdown, Age Groups sheets)
-  - CSV: `truepeoplesearch_data_1000.csv`
-  - JSON: `truepeoplesearch_data_1000.json`
-
-## Quick Start
-
+1) Create a virtual environment (recommended)
 ```bash
-# 1) Create/activate a virtual environment (recommended)
 python -m venv .venv
 . .venv/Scripts/Activate.ps1  # PowerShell on Windows
+```
 
-# 2) Install dependencies
+2) Install dependencies
+```bash
 pip install -r requirements.txt
-
-# 3) Generate data
-python generate_1000_profiles.py
 ```
 
-Outputs will appear in the project folder.
+3) Add your Scrape.do token
+- Open `scraper.py` (for single scrape) or `bulk_scrape_1000.py` (for bulk)
+- Replace `<your_token>` in `TOKEN = "<your_token>"`
 
-## Requirements
+4) Choose a mode:
+- Single page scrape: update `TARGET_URL` in `scraper.py` with a real result page
+- Bulk: just run the bulk script after setting token (it generates random names)
 
-- Python 3.10+
-- Packages: `pandas`, `openpyxl`
-
-## Project Structure
-
+## Run (single)
+```bash
+python scraper.py
 ```
-.
-├─ generate_1000_profiles.py  # Main script
-├─ requirements.txt           # Minimal dependencies
-└─ README.md                  # This file
+
+## Run (bulk - 1000 names)
+```bash
+python bulk_scrape_1000.py
+```
+- Saves `tps_bulk_1000.xlsx` and `tps_bulk_1000.csv`
+- Adds basic delay between requests and minimal retry logic
+
+Example single output:
+```
+Name: Jane Doe
+Age: 35
+Address: 123 Main St
+City: New York
+State: NY
+Phone: (555) 123-4567
 ```
 
 ## Notes
-
-- Data is synthetic and randomly generated. It is not sourced from any external website.
-- Feel free to adapt field lists, distributions, and counts.
+- If you receive HTTP 4xx/5xx responses, check token validity, credits, and site restrictions.
+- You can add `render=true` and `customHeaders=true` params to the API URL if needed.
+- The bulk script may see misses for some names due to protection or no results; it records blanks and last error.
 
 ## License
-
-This project is released under the MIT License. See `LICENSE`.
-
-## Contributing
-
-Issues and PRs are welcome. Please propose clear changes with rationale.
+MIT
